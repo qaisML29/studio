@@ -1,11 +1,26 @@
+
+'use client';
+
 import Link from 'next/link';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Briefcase } from 'lucide-react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { mockUser } from '@/lib/mock-data';
+import type { User } from '@/lib/types';
 
 export default function LoginPage() {
+  const [role, setRole] = useState<User['role']>('employee');
+
+  const handleLogin = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // In a real app, you'd perform authentication here.
+    // For this demo, we'll just update the mock user's role.
+    mockUser.role = role;
+  };
+  
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
@@ -25,7 +40,7 @@ export default function LoginPage() {
             <div className="grid gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="m@example.com" required />
+                <Input id="email" type="email" placeholder="m@example.com" required defaultValue={mockUser.email} />
               </div>
               <div className="grid gap-2">
                 <div className="flex items-center">
@@ -34,10 +49,23 @@ export default function LoginPage() {
                     Forgot your password?
                   </Link>
                 </div>
-                <Input id="password" type="password" required />
+                <Input id="password" type="password" required defaultValue="password123" />
+              </div>
+               <div className="grid gap-2">
+                <Label>Role</Label>
+                <RadioGroup defaultValue="employee" value={role} onValueChange={(value: User['role']) => setRole(value)}>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="employee" id="employee" />
+                    <Label htmlFor="employee">Employee</Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="admin" id="admin" />
+                    <Label htmlFor="admin">Admin</Label>
+                  </div>
+                </RadioGroup>
               </div>
               <Button type="submit" className="w-full" asChild>
-                <Link href="/dashboard">Login</Link>
+                <Link href="/dashboard" onClick={handleLogin}>Login</Link>
               </Button>
             </div>
             <div className="mt-4 text-center text-sm">
