@@ -4,6 +4,8 @@ export type User = {
   email: string;
   avatar: string;
   role: 'admin' | 'employee';
+  phone?: string;
+  isActive?: boolean;
 };
 
 export type Lead = {
@@ -12,10 +14,13 @@ export type Lead = {
   company: string;
   email: string;
   phone: string;
-  status: 'new' | 'contacted' | 'qualified' | 'lost' | 'won';
+  status: 'New' | 'Contacted' | 'Interested' | 'Not Interested' | 'Converted' | 'Follow-up';
   assignedTo: string; // User ID
-  lastContact: string; // ISO date string
+  lastContacted: string; // ISO date string
   interactionHistory: Interaction[];
+  source?: 'Website' | 'Referral' | 'Cold Call' | 'Social Media' | 'Other';
+  notes?: string;
+  nextFollowUp?: string; // ISO date string
 };
 
 export type Interaction = {
@@ -46,4 +51,25 @@ export type EmployeePerformance = {
 export type LeadsByStatus = {
   status: string;
   count: number;
+};
+
+export type Customer = {
+  id: string;
+  name: string;
+  phone: string;
+  email?: string;
+  address?: {
+    street: string;
+    city: string;
+    state: string;
+    zipCode: string;
+  };
+  interactions: {
+    date: string; // ISO date string
+    type: 'Call' | 'Email' | 'Meeting';
+    notes: string;
+    outcome: string;
+    performedBy: string; // User ID
+  }[];
+  convertedFrom: string; // Lead ID
 };

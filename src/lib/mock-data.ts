@@ -6,6 +6,8 @@ export const mockUser: User = {
   email: 'alex.doe@flashsolutions.com',
   avatar: 'https://i.pravatar.cc/150?u=alexdoe',
   role: 'admin',
+  phone: '555-123-4567',
+  isActive: true,
 };
 
 export const mockUsers: User[] = [
@@ -16,6 +18,7 @@ export const mockUsers: User[] = [
     email: 'jane.smith@flashsolutions.com',
     avatar: 'https://i.pravatar.cc/150?u=janesmith',
     role: 'employee',
+    isActive: true,
   },
   {
     id: 'user-3',
@@ -23,6 +26,7 @@ export const mockUsers: User[] = [
     email: 'peter.jones@flashsolutions.com',
     avatar: 'https://i.pravatar.cc/150?u=peterjones',
     role: 'employee',
+    isActive: true,
   },
 ];
 
@@ -33,9 +37,9 @@ export const mockLeads: Lead[] = [
     company: 'Innovate Corp.',
     email: 'contact@innovate.com',
     phone: '555-0101',
-    status: 'qualified',
+    status: 'Follow-up',
     assignedTo: 'user-2',
-    lastContact: '2023-10-26T10:00:00Z',
+    lastContacted: '2023-10-26T10:00:00Z',
     interactionHistory: [
       {
         id: 'int-1-1',
@@ -51,6 +55,9 @@ export const mockLeads: Lead[] = [
         notes: 'Sent follow-up email with proposal and pricing.',
       },
     ],
+    source: 'Website',
+    notes: 'Very promising lead.',
+    nextFollowUp: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
   },
   {
     id: 'lead-2',
@@ -58,9 +65,9 @@ export const mockLeads: Lead[] = [
     company: 'Data Solutions Ltd.',
     email: 'info@datasolutions.com',
     phone: '555-0102',
-    status: 'contacted',
+    status: 'Contacted',
     assignedTo: 'user-3',
-    lastContact: '2023-10-25T11:00:00Z',
+    lastContacted: '2023-10-25T11:00:00Z',
     interactionHistory: [
        {
         id: 'int-2-1',
@@ -69,6 +76,7 @@ export const mockLeads: Lead[] = [
         notes: 'Initial outreach email sent.',
       },
     ],
+    source: 'Cold Call',
   },
   {
     id: 'lead-3',
@@ -76,10 +84,11 @@ export const mockLeads: Lead[] = [
     company: 'NextGen Technologies',
     email: 'queries@nextgen.tech',
     phone: '555-0103',
-    status: 'new',
+    status: 'New',
     assignedTo: 'user-2',
-    lastContact: '2023-10-28T09:00:00Z',
+    lastContacted: '2023-10-28T09:00:00Z',
     interactionHistory: [],
+    source: 'Referral',
   },
   {
     id: 'lead-4',
@@ -87,10 +96,11 @@ export const mockLeads: Lead[] = [
     company: 'The Creative Co.',
     email: 'hello@creative.co',
     phone: '555-0104',
-    status: 'won',
+    status: 'Converted',
     assignedTo: 'user-3',
-    lastContact: '2023-10-20T15:00:00Z',
+    lastContacted: '2023-10-20T15:00:00Z',
     interactionHistory: [],
+    source: 'Social Media',
   },
   {
     id: 'lead-5',
@@ -98,10 +108,11 @@ export const mockLeads: Lead[] = [
     company: 'HealthWell',
     email: 'support@healthwell.com',
     phone: '555-0105',
-    status: 'lost',
+    status: 'Not Interested',
     assignedTo: 'user-2',
-    lastContact: '2023-10-15T12:00:00Z',
+    lastContacted: '2023-10-15T12:00:00Z',
     interactionHistory: [],
+    source: 'Other'
   },
 ];
 
@@ -123,7 +134,7 @@ export const mockNotifications: Notification[] = [
   {
     id: 'notif-3',
     title: 'Lead Status Update',
-    description: 'Creative Agency has been marked as "Won".',
+    description: 'Creative Agency has been marked as "Converted".',
     read: true,
     date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
   },

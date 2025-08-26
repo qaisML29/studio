@@ -26,9 +26,10 @@ export default function LeadsTable({ leads, users }: { leads: Lead[]; users: Use
 
   const getStatusBadgeVariant = (status: Lead['status']) => {
     switch (status) {
-      case 'new': return 'default';
-      case 'won': return 'default'; // Using default for won as a success state
-      case 'lost': return 'destructive';
+      case 'New': return 'default';
+      case 'Converted': return 'default'; // Using default for won as a success state
+      case 'Not Interested': return 'destructive';
+      case 'Follow-up': return 'secondary';
       default: return 'secondary';
     }
   }
@@ -51,11 +52,12 @@ export default function LeadsTable({ leads, users }: { leads: Lead[]; users: Use
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Statuses</SelectItem>
-              <SelectItem value="new">New</SelectItem>
-              <SelectItem value="contacted">Contacted</SelectItem>
-              <SelectItem value="qualified">Qualified</SelectItem>
-              <SelectItem value="won">Won</SelectItem>
-              <SelectItem value="lost">Lost</SelectItem>
+              <SelectItem value="New">New</SelectItem>
+              <SelectItem value="Contacted">Contacted</SelectItem>
+              <SelectItem value="Interested">Interested</SelectItem>
+              <SelectItem value="Not Interested">Not Interested</SelectItem>
+              <SelectItem value="Converted">Converted</SelectItem>
+              <SelectItem value="Follow-up">Follow-up</SelectItem>
             </SelectContent>
           </Select>
           <Button>
@@ -85,7 +87,7 @@ export default function LeadsTable({ leads, users }: { leads: Lead[]; users: Use
                   <Badge variant={getStatusBadgeVariant(lead.status)} className="capitalize">{lead.status}</Badge>
                 </TableCell>
                 <TableCell>{users.find(u => u.id === lead.assignedTo)?.name || 'Unassigned'}</TableCell>
-                <TableCell>{format(new Date(lead.lastContact), 'PPP')}</TableCell>
+                <TableCell>{format(new Date(lead.lastContacted), 'PPP')}</TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>

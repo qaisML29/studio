@@ -1,4 +1,4 @@
-import { mockEmployeePerformance, mockLeads, mockLeadsOverTime } from '@/lib/mock-data';
+import { mockEmployeePerformance, mockLeads, mockLeadsOverTime, mockUsers } from '@/lib/mock-data';
 import StatsCards from '@/components/dashboard/stats-cards';
 import PerformanceChart from '@/components/dashboard/performance-chart';
 import LeadsOverTimeChart from '@/components/dashboard/leads-over-time-chart';
@@ -48,15 +48,15 @@ export default function DashboardPage() {
                   <TableRow key={lead.id}>
                     <TableCell className="font-medium">{lead.company}</TableCell>
                     <TableCell>
-                      <Badge variant={lead.status === 'won' ? 'default' : 'secondary'} className="capitalize">{lead.status}</Badge>
+                      <Badge variant={lead.status === 'Converted' ? 'default' : 'secondary'} className="capitalize">{lead.status}</Badge>
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
                          <Avatar className="h-6 w-6">
-                           <AvatarImage src={`https://i.pravatar.cc/150?u=${lead.assignedTo}`} data-ai-hint="employee avatar" />
+                           <AvatarImage src={mockUsers.find(u => u.id === lead.assignedTo)?.avatar} data-ai-hint="employee avatar" />
                            <AvatarFallback>A</AvatarFallback>
                          </Avatar>
-                         <span>{mockEmployeePerformance.find(e => e.id === lead.assignedTo)?.name || 'N/A'}</span>
+                         <span>{mockUsers.find(e => e.id === lead.assignedTo)?.name || 'N/A'}</span>
                       </div>
                     </TableCell>
                   </TableRow>

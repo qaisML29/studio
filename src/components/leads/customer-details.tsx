@@ -12,7 +12,7 @@ export default function CustomerDetails({ lead, user }: { lead: Lead; user: User
           <CardTitle className="text-2xl">{lead.name}</CardTitle>
           <CardDescription>{lead.company}</CardDescription>
         </div>
-        <Badge variant="secondary" className="capitalize">{lead.status}</Badge>
+        <Badge variant={lead.status === 'Converted' ? 'default' : 'secondary'} className="capitalize">{lead.status}</Badge>
       </CardHeader>
       <CardContent className="grid gap-4">
         <div className="space-y-2">
