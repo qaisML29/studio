@@ -1,5 +1,5 @@
 'use client';
-import { Line, LineChart, CartesianGrid, XAxis, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
+import { Line, LineChart, CartesianGrid, XAxis, Tooltip, ResponsiveContainer, BarChart, Bar, YAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 import { mockLeads, mockCustomers } from '@/lib/mock-data';
