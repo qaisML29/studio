@@ -1,4 +1,3 @@
-'use server';
 
 import type { User } from './types';
 
@@ -11,7 +10,7 @@ import type { User } from './types';
  * @returns A function that takes a user and returns true if the user has one of the required roles.
  */
 export const checkRole = (roles: Array<User['role']>) => {
-  return (user: User | null | undefined): boolean => {
+  return async (user: User | null | undefined): Promise<boolean> => {
     if (!user) {
       // Not authenticated
       return false;
@@ -33,7 +32,7 @@ export const checkRole = (roles: Array<User['role']>) => {
  * import { mockUser } from '@/lib/mock-data'; // Or get user from session
  *
  * export async function protectedAdminAction() {
- *   const hasAccess = checkRole(['admin'])(mockUser);
+ *   const hasAccess = await checkRole(['admin'])(mockUser);
  *
  *   if (!hasAccess) {
  *     throw new Error('Access Denied: You do not have permission to perform this action.');
