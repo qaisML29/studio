@@ -3,9 +3,14 @@ export type User = {
   name: string;
   email: string;
   avatar: string;
-  role: 'admin' | 'employee';
+  role: 'admin' | 'employee' | 'team_lead' | 'agent' | 'support';
   phone?: string;
   isActive?: boolean;
+  department?: 'Sales' | 'Support' | 'Retention' | 'Quality Assurance' | 'Management';
+  position?: string;
+  status: 'Active' | 'Inactive' | 'Suspended';
+  hireDate: string; // ISO date string
+  lastLogin: string; // ISO date string
 };
 
 export type Lead = {
@@ -13,7 +18,7 @@ export type Lead = {
   name: string;
   company: string;
   email: string;
-  phone: string;
+  phone:string;
   status: 'New' | 'Contacted' | 'Interested' | 'Not Interested' | 'Converted' | 'Follow-up';
   assignedTo: string; // User ID
   lastContacted: string; // ISO date string

@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { mockUser } from '@/lib/mock-data';
-import { Briefcase, LayoutDashboard, LogOut, Settings, Users, BarChart3 } from 'lucide-react';
+import { Briefcase, LayoutDashboard, LogOut, Settings, Users, BarChart3, UserCog } from 'lucide-react';
 
 export default function AppSidebar() {
   const pathname = usePathname();
@@ -77,6 +77,18 @@ export default function AppSidebar() {
               <Link href="/dashboard/reports">
                 <BarChart3 />
                 <span>Reports</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+           <SidebarMenuItem>
+            <SidebarMenuButton
+              asChild
+              isActive={pathname.startsWith('/dashboard/users')}
+              tooltip="Users"
+            >
+              <Link href="/dashboard/users">
+                <UserCog />
+                <span>Users</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

@@ -7,7 +7,11 @@ export const mockUser: User = {
   avatar: 'https://i.pravatar.cc/150?u=alexdoe',
   role: 'admin',
   phone: '555-123-4567',
-  isActive: true,
+  status: 'Active',
+  department: 'Management',
+  position: 'CRM Administrator',
+  hireDate: '2022-01-15T09:00:00Z',
+  lastLogin: '2023-11-28T10:00:00Z',
 };
 
 export const mockUsers: User[] = [
@@ -18,7 +22,11 @@ export const mockUsers: User[] = [
     email: 'jane.smith@flashsolutions.com',
     avatar: 'https://i.pravatar.cc/150?u=janesmith',
     role: 'employee',
-    isActive: true,
+    status: 'Active',
+    department: 'Sales',
+    position: 'Sales Representative',
+    hireDate: '2022-03-01T09:00:00Z',
+    lastLogin: '2023-11-28T11:30:00Z',
   },
   {
     id: 'user-3',
@@ -26,7 +34,11 @@ export const mockUsers: User[] = [
     email: 'peter.jones@flashsolutions.com',
     avatar: 'https://i.pravatar.cc/150?u=peterjones',
     role: 'employee',
-    isActive: true,
+    status: 'Active',
+    department: 'Support',
+    position: 'Support Specialist',
+    hireDate: '2022-05-20T09:00:00Z',
+    lastLogin: '2023-11-27T15:00:00Z',
   },
   {
     id: 'user-4',
@@ -34,7 +46,11 @@ export const mockUsers: User[] = [
     email: 'sam.wilson@flashsolutions.com',
     avatar: 'https://i.pravatar.cc/150?u=samwilson',
     role: 'employee',
-    isActive: true,
+    status: 'Inactive',
+    department: 'Sales',
+    position: 'Sales Representative',
+    hireDate: '2023-01-10T09:00:00Z',
+    lastLogin: '2023-10-01T10:00:00Z',
   }
 ];
 

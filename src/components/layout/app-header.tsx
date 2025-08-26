@@ -10,6 +10,12 @@ import { mockNotifications } from '@/lib/mock-data';
 import { formatDistanceToNow } from 'date-fns';
 
 function getPathTitle(pathname: string): string {
+    if (pathname.startsWith('/dashboard/users/')) {
+        return 'User Details';
+    }
+     if (pathname.startsWith('/dashboard/users')) {
+        return 'User Management';
+    }
     if (pathname.startsWith('/dashboard/reports')) {
         return 'Reports & Analytics';
     }
