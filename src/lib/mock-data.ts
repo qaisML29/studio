@@ -1,3 +1,4 @@
+
 import type { User, Lead, Notification, EmployeePerformance, Customer } from './types';
 
 export const mockUser: User = {

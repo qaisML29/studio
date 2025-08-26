@@ -1,3 +1,4 @@
+
 export type User = {
   id: string;
   name: string;
@@ -5,7 +6,6 @@ export type User = {
   avatar: string;
   role: 'admin' | 'employee' | 'team_lead' | 'agent' | 'support';
   phone?: string;
-  isActive?: boolean;
   department?: 'Sales' | 'Support' | 'Retention' | 'Quality Assurance' | 'Management';
   position?: string;
   status: 'Active' | 'Inactive' | 'Suspended';

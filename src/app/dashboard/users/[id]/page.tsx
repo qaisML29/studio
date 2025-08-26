@@ -1,3 +1,4 @@
+
 import { notFound } from 'next/navigation';
 import { mockUsers, mockLeads, mockCustomers } from '@/lib/mock-data';
 import UserProfile from '@/components/users/user-profile';
