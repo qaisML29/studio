@@ -16,6 +16,12 @@ function getPathTitle(pathname: string): string {
     if (pathname.startsWith('/dashboard/leads')) {
         return 'Leads';
     }
+    if (pathname.startsWith('/dashboard/customers/')) {
+        return 'Customer Details';
+    }
+    if (pathname.startsWith('/dashboard/customers')) {
+        return 'Customers';
+    }
     if (pathname === '/dashboard') {
         return 'Dashboard';
     }

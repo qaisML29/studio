@@ -1,4 +1,4 @@
-import type { User, Lead, Notification, EmployeePerformance } from './types';
+import type { User, Lead, Notification, EmployeePerformance, Customer } from './types';
 
 export const mockUser: User = {
   id: 'user-1',
@@ -28,6 +28,14 @@ export const mockUsers: User[] = [
     role: 'employee',
     isActive: true,
   },
+  {
+    id: 'user-4',
+    name: 'Sam Wilson',
+    email: 'sam.wilson@flashsolutions.com',
+    avatar: 'https://i.pravatar.cc/150?u=samwilson',
+    role: 'employee',
+    isActive: true,
+  }
 ];
 
 export const mockLeads: Lead[] = [
@@ -176,4 +184,81 @@ export const mockLeadsOverTime = [
   { date: 'Fri', leads: 7 },
   { date: 'Sat', leads: 12 },
   { date: 'Sun', leads: 9 },
+];
+
+export const mockCustomers: Customer[] = [
+  {
+    id: 'cust-1',
+    name: 'Global Exports Inc.',
+    phone: '555-0201',
+    email: 'contact@globalexports.com',
+    company: 'Global Exports Inc.',
+    status: 'Active',
+    category: 'Corporate',
+    source: 'Referral',
+    assignedAgent: 'user-2',
+    lastContact: '2023-11-15T10:00:00Z',
+    createdAt: '2023-09-01T10:00:00Z',
+    updatedAt: '2023-11-15T10:00:00Z',
+    interactions: [
+      { id: 'cust-int-1', type: 'email', date: '2023-11-15T10:00:00Z', notes: 'Checked in on their current subscription.'},
+      { id: 'cust-int-2', type: 'call', date: '2023-10-05T14:30:00Z', notes: 'Onboarding call, setup complete.'}
+    ],
+    convertedFrom: 'lead-4',
+    tags: ['premium-support', 'international'],
+  },
+  {
+    id: 'cust-2',
+    name: 'Local Bistro',
+    phone: '555-0202',
+    email: 'hello@localbistro.com',
+    company: 'Local Bistro',
+    status: 'Prospect',
+    category: 'Small Business',
+    source: 'Web Form',
+    assignedAgent: 'user-3',
+    lastContact: '2023-11-20T12:00:00Z',
+    createdAt: '2023-11-20T12:00:00Z',
+    updatedAt: '2023-11-20T12:00:00Z',
+    nextFollowUp: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+    interactions: [
+      { id: 'cust-int-3', type: 'meeting', date: '2023-11-20T12:00:00Z', notes: 'Initial meeting, presented our services.'}
+    ],
+  },
+  {
+    id: 'cust-3',
+    name: 'John Everyman',
+    phone: '555-0203',
+    email: 'john.e@email.com',
+    status: 'Inactive',
+    category: 'Individual',
+    source: 'Existing Customer',
+    assignedAgent: 'user-1',
+    lastContact: '2023-05-10T09:00:00Z',
+    createdAt: '2022-01-15T09:00:00Z',
+    updatedAt: '2023-05-10T09:00:00Z',
+    interactions: [
+      { id: 'cust-int-4', type: 'note', date: '2023-05-10T09:00:00Z', notes: 'Customer churned due to budget constraints.'}
+    ],
+    tags: ['churned']
+  },
+    {
+    id: 'cust-4',
+    name: 'Tech Innovators LLC',
+    phone: '555-0204',
+    email: 'info@techinnovators.com',
+    company: 'Tech Innovators LLC',
+    status: 'VIP',
+    category: 'Corporate',
+    source: 'Referral',
+    assignedAgent: 'user-1',
+    lastContact: '2023-11-22T16:00:00Z',
+    createdAt: '2021-03-10T10:00:00Z',
+    updatedAt: '2023-11-22T16:00:00Z',
+    interactions: [
+      { id: 'cust-int-5', type: 'meeting', date: '2023-11-22T16:00:00Z', notes: 'Quarterly business review. Discussed expanding services.'},
+      { id: 'cust-int-6', type: 'email', date: '2023-11-10T11:00:00Z', notes: 'Sent over contract renewal information.'}
+    ],
+    tags: ['enterprise', 'long-term']
+  },
 ];

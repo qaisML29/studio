@@ -25,10 +25,13 @@ export type Lead = {
 
 export type Interaction = {
   id: string;
-  type: 'call' | 'email' | 'meeting';
+  type: 'call' | 'email' | 'meeting' | 'note';
   date: string; // ISO date string
   notes: string;
   transcript?: string;
+  summary?: string;
+  outcome?: string;
+  performedBy?: string; // User ID
 };
 
 export type Notification = {
@@ -58,18 +61,24 @@ export type Customer = {
   name: string;
   phone: string;
   email?: string;
+  company?: string;
   address?: {
     street: string;
     city: string;
     state: string;
     zipCode: string;
+    country: string;
   };
-  interactions: {
-    date: string; // ISO date string
-    type: 'Call' | 'Email' | 'Meeting';
-    notes: string;
-    outcome: string;
-    performedBy: string; // User ID
-  }[];
-  convertedFrom: string; // Lead ID
+  status: 'Prospect' | 'Active' | 'Inactive' | 'VIP' | 'Blacklisted';
+  category: 'Individual' | 'Small Business' | 'Corporate' | 'Government';
+  tags?: string[];
+  source: 'Web Form' | 'Referral' | 'Cold Call' | 'Existing Customer' | 'Other';
+  assignedAgent: string; // User ID
+  interactions: Interaction[];
+  notes?: string;
+  lastContact: string; // ISO date string
+  nextFollowUp?: string; // ISO date string
+  convertedFrom?: string; // Lead ID
+  createdAt: string; // ISO date string
+  updatedAt: string; // ISO date string
 };
